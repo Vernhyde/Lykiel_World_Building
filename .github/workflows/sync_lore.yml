@@ -18,20 +18,23 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Compile All Markdown Files into Lykiel_Master.md
+      - name: Compile All Markdown Files and Image Index into Lykiel_Master.md
         run: |
-          echo "# LYKIEL MASTER REFERENCE DATABASE" > Lykiel_Master.md
-          echo "Last Synced (UTC): $(date -u '+%Y-%m-%d %H:%M:%S')" >> Lykiel_Master.md
-          echo "" >> Lykiel_Master.md
-          find . -name "*.md" ! -name "Lykiel_Master.md" ! -path "./.*" | sort | while read -r file; do
-            echo "" >> Lykiel_Master.md
-            echo "================================================================================" >> Lykiel_Master.md
-            echo "## FILE SOURCE: ${file#./}" >> Lykiel_Master.md
-            echo "================================================================================" >> Lykiel_Master.md
-            echo "" >> Lykiel_Master.md
-            cat "$file" >> Lykiel_Master.md
-            echo "" >> Lykiel_Master.md
-          done
+            echo "# LYKIEL MASTER REFERENCE DATABASE" > Lykiel_Master.md
+                echo "Last Synced (UTC): $(date -u '+%Y-%m-%d %H:%M:%S')" >> Lykiel_Master.md
+                echo "" >> Lykiel_Master.md
+                echo "## REPOSITORY IMAGE & MAP ASSET INDEX" >> Lykiel_Master.md
+                find . \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.svg" \) ! -path "./.*" | sort | sed 's|^\./|- |' >> Lykiel_Master.md
+                echo "" >> Lykiel_Master.md
+                find . -name "*.md" ! -name "Lykiel_Master.md" ! -path "./.*" | sort | while read -r file; do
+                  echo "" >> Lykiel_Master.md
+                  echo "================================================================================" >> Lykiel_Master.md
+                  echo "## FILE SOURCE: ${file#./}" >> Lykiel_Master.md
+                  echo "================================================================================" >> Lykiel_Master.md
+                  echo "" >> Lykiel_Master.md
+                  cat "$file" >> Lykiel_Master.md
+                  echo "" >> Lykiel_Master.md
+                done
 
       - name: Commit Compiled Master File to GitHub Backup
         run: |
