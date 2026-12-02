@@ -17,3 +17,4 @@
 ## **Eighth**
 
 Colored Map of Lumerian Kingdoms, Red is Shieldhold, Dark Blue is Maris, Green is Wolfen, Yellow is Hearthen, Purple is Lanua
+![](Lumerian_Regional_Sketch.png)
